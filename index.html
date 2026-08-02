@@ -3,131 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบแสดงข้อมูลสถานที่ท่องเที่ยว - Responsive Bootstrap 5</title>
-    <!-- Bootstrap 5 CSS CDN -->
+    <title>ระบบดาวน์โหลดเอกสารนักศึกษา - RBRU</title>
+    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons CDN -->
+    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
-        .hero-banner {
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
-                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200') center/cover no-repeat;
+        .header-banner {
+            background: linear-gradient(135deg, #0d6efd, #0dcaf0);
             color: white;
-            border-radius: 12px;
+            padding: 40px 0;
+            border-radius: 0 0 20px 20px;
         }
-        .place-card-img {
-            height: 200px;
-            object-fit: cover;
+        .file-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .file-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
         }
     </style>
 </head>
 <body class="bg-light">
 
-    <!-- 1. แถบเมนูนำทาง (Navbar) -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
-            <a class="navbar-brand fw-bold text-info" href="#"><i class="bi bi-geo-alt-fill me-2"></i>TravelInfo</a>
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-mortarboard-fill me-2 text-info"></i>RBRU Student Portal</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
+                <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link active" href="#">หน้าแรก</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">สถานที่แนะนำ</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">ติดต่อเรา</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">คู่มือและประกาศ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">ติดต่อเจ้าหน้าที่</a></li>
                 </ul>
-                <form class="d-flex ms-auto">
-                    <input class="form-control me-2" type="search" placeholder="ค้นหาจุดหมาย...">
-                    <button class="btn btn-info" type="submit">ค้นหา</button>
-                </form>
             </div>
         </div>
     </nav>
 
-    <!-- 2. แจ้งสถานะโหมดการแสดงผล (คำสั่ง Bootstrap Display Utility สำหรับเช็คโหมด) -->
-    <div class="container mt-3">
-        <!-- แสดงเฉพาะจอมือถือ (< 768px) -->
-        <div class="alert alert-primary d-block d-md-none text-center m-0" role="alert">
-            📱 <strong>โหมดการแสดงผล:</strong> อุปกรณ์มือถือ (ความกว้างหน้าจอไม่เกิน 600px)
+    <!-- Header Banner -->
+    <header class="header-banner text-center shadow-sm">
+        <div class="container">
+            <h1 class="fw-bold display-6">ศูนย์รวมเอกสารและแบบฟอร์มดาวน์โหลด</h1>
+            <p class="lead mb-0">คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</p>
         </div>
-        <!-- แสดงเฉพาะจอคอมพิวเตอร์ (>= 768px) -->
-        <div class="alert alert-success d-none d-md-block text-center m-0" role="alert">
-            💻 <strong>โหมดการแสดงผล:</strong> หน้าจอคอมพิวเตอร์ (Desktop Mode)
-        </div>
-    </div>
+    </header>
 
-    <!-- 3. ส่วนแสดงข้อมูลสถานที่ท่องเที่ยว (Hero & Content) -->
-    <main class="container my-4">
+    <!-- Main Content -->
+    <main class="container my-5">
         
-        <!-- Hero Section -->
-        <div class="hero-banner p-4 p-md-5 text-center text-md-start mb-4">
-            <h1 class="fw-bold display-5">สำรวจสถานที่ท่องเที่ยวยอดนิยม</h1>
-            <p class="fs-5 text-light">รวมจุดเช็คอินธรรมชาติและวัฒนธรรมที่คุณไม่ควรพลาด</p>
+        <!-- Search & Filter Section -->
+        <div class="row mb-4">
+            <div class="col-md-8 mx-auto">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" placeholder="ค้นหาชื่อเอกสาร, รหัสเอกสาร, หรือประกาศ...">
+                    <button class="btn btn-primary" type="button">ค้นหา</button>
+                </div>
+            </div>
         </div>
 
-        <!-- Layout Grid แสดงผลสถานที่ท่องเที่ยว -->
-        <!-- 
-            เงื่อนไขตามโจทย์:
-            - col-12: บนมือถือ (ความกว้าง < 600px) แสดงผล 1 คอลัมน์เต็มแนวยาวซ้อนกัน
-            - col-md-6: บนแท็บเล็ต แสดงผล 2 คอลัมน์ 
-            - col-lg-4: บนคอมพิวเตอร์ แสดงผล 3 คอลัมน์ในแถวเดียวกัน
-        -->
+        <!-- Download List Container -->
         <div class="row g-4">
             
-            <!-- สถานที่ที่ 1 -->
+            <!-- Document Item 1 -->
             <div class="col-12 col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm border-0">
-                    <img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=600" class="card-img-top place-card-img" alt="เนินนางพญา">
-                    <div class="card-body">
-                        <span class="badge bg-success mb-2">จุดชมวิว</span>
-                        <h5 class="card-title fw-bold">จุดชมวิวเนินนางพญา</h5>
-                        <p class="card-text text-muted">เส้นทางถนนโค้งเลียบชายทะเลที่สวยงามที่สุด เหมาะแก่การขับรถชมวิวพระอาทิตย์ตก</p>
-                    </div>
-                    <div class="card-footer bg-white border-0 pb-3">
-                        <button class="btn btn-outline-primary w-100">ดูรายละเอียด</button>
+                <div class="card h-100 file-card border-0 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-danger"><i class="bi bi-file-earmark-pdf-fill me-1"></i> PDF (0.5 MB)</span>
+                            <small class="text-muted">15 ก.พ. 2026</small>
+                        </div>
+                        <h5 class="card-title fw-bold">ระเบียบและแนวปฏิบัติสำหรับนักศึกษา (รหัส 199)</h5>
+                        <p class="card-text text-secondary small flex-grow-1">เอกสารประกาศอย่างเป็นทางการสำหรับแนวปฏิบัติในการลงทะเบียนและกิจกรรมของนักศึกษา</p>
+                        <div class="d-grid mt-3">
+                            <a href="https://student.rbru.ac.th/download/199.pdf" target="_blank" class="btn btn-outline-primary">
+                                <i class="bi bi-download me-2"></i>ดาวน์โหลดเอกสาร
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- สถานที่ที่ 2 -->
+            <!-- Document Item 2 -->
             <div class="col-12 col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm border-0">
-                    <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600" class="card-img-top place-card-img" alt="วัดปากน้ำแขมหนู">
-                    <div class="card-body">
-                        <span class="badge bg-primary mb-2">วัฒนธรรม</span>
-                        <h5 class="card-title fw-bold">วัดปากน้ำแขมหนู</h5>
-                        <p class="card-text text-muted">โบสถ์เซรามิกสีน้ำเงินขาวอันโดดเด่น งดงามด้วยลวดลายวิจิตรบรรจง</p>
-                    </div>
-                    <div class="card-footer bg-white border-0 pb-3">
-                        <button class="btn btn-outline-primary w-100">ดูรายละเอียด</button>
+                <div class="card h-100 file-card border-0 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-danger"><i class="bi bi-file-earmark-pdf-fill me-1"></i> PDF (1.2 MB)</span>
+                            <small class="text-muted">10 ก.พ. 2026</small>
+                        </div>
+                        <h5 class="card-title fw-bold">แบบฟอร์มคำร้องทั่วไป (นศ.01)</h5>
+                        <p class="card-text text-secondary small flex-grow-1">ใช้สำหรับยื่นคำร้องขอเปลี่ยนกลุ่มเรียน ขอลาพักการศึกษา หรือแจ้งเรื่องทั่วไป</p>
+                        <div class="d-grid mt-3">
+                            <a href="#" class="btn btn-outline-primary">
+                                <i class="bi bi-download me-2"></i>ดาวน์โหลดเอกสาร
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- สถานที่ที่ 3 -->
+            <!-- Document Item 3 -->
             <div class="col-12 col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm border-0">
-                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600" class="card-img-top place-card-img" alt="หาดเจ้าหลาว">
-                    <div class="card-body">
-                        <span class="badge bg-warning text-dark mb-2">ชายหาด</span>
-                        <h5 class="card-title fw-bold">หาดเจ้าหลาว</h5>
-                        <p class="card-text text-muted">ชายหาดบรรยากาศสงบร่มรื่น เหมาะสำหรับพักผ่อนและรับประทานอาหารทะเลสด</p>
-                    </div>
-                    <div class="card-footer bg-white border-0 pb-3">
-                        <button class="btn btn-outline-primary w-100">ดูรายละเอียด</button>
+                <div class="card h-100 file-card border-0 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-success"><i class="bi bi-file-earmark-word-fill me-1"></i> DOCX (2.0 MB)</span>
+                            <small class="text-muted">05 ก.พ. 2026</small>
+                        </div>
+                        <h5 class="card-title fw-bold">โครงร่างโครงงานและแบบฟอร์มโครงงาน CS</h5>
+                        <p class="card-text text-secondary small flex-grow-1">คู่มือการจัดทำเอกสารโครงงานสำหรับนักศึกษาสสาขาวิทยาการคอมพิวเตอร์</p>
+                        <div class="d-grid mt-3">
+                            <a href="#" class="btn btn-outline-primary">
+                                <i class="bi bi-download me-2"></i>ดาวน์โหลดเอกสาร
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
 
         </div>
+
     </main>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white text-center py-3 mt-5">
-        <p class="m-0 small text-secondary">&copy; 2026 TravelInfo System. Designed with Bootstrap 5.</p>
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-1 small">&copy; 2026 Ramphaiphanni Rajabhat University. All Rights Reserved.</p>
+            <p class="text-muted small">Computer Science and Geoinformatics Department</p>
+        </div>
     </footer>
 
-    <!-- Bootstrap 5 JS Bundle CDN -->
+    <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
