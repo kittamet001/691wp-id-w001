@@ -3,154 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Travel Explorer - แนะนำสถานที่ท่องเที่ยว</title>
+    <title>ระบบแสดงข้อมูลสถานที่ท่องเที่ยว - Responsive Bootstrap 5</title>
     <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
-        /* Custom Styles สำหรับเพิ่มความสวยงาม */
         .hero-banner {
-            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200') center/cover no-repeat;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200') center/cover no-repeat;
             color: white;
-            padding: 80px 20px;
-            border-radius: 16px;
+            border-radius: 12px;
         }
-        .card-img-top {
+        .place-card-img {
             height: 200px;
             object-fit: cover;
-        }
-        .card {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
         }
     </style>
 </head>
 <body class="bg-light">
 
-    <!-- 1. Navigation Bar -->
+    <!-- 1. แถบเมนูนำทาง (Navbar) -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold text-warning" href="#"><i class="bi bi-compass-fill me-2"></i>Travel Explorer</a>
+            <a class="navbar-brand fw-bold text-info" href="#"><i class="bi bi-geo-alt-fill me-2"></i>TravelInfo</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link active" href="#">หน้าแรก</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">หมวดหมู่</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">ยอดนิยม</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">สถานที่แนะนำ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">ติดต่อเรา</a></li>
                 </ul>
-                <form class="d-flex" role="search">
-                    <input class="form-control me-2" type="search" placeholder="ค้นหาจุดหมายปลายทาง...">
-                    <button class="btn btn-outline-warning" type="submit">ค้นหา</button>
+                <form class="d-flex ms-auto">
+                    <input class="form-control me-2" type="search" placeholder="ค้นหาจุดหมาย...">
+                    <button class="btn btn-info" type="submit">ค้นหา</button>
                 </form>
             </div>
         </div>
     </nav>
 
-    <!-- 2. Hero Section Banner -->
-    <div class="container my-4">
-        <div class="hero-banner text-center text-md-start p-4 p-md-5">
-            <h1 class="display-5 fw-bold">ค้นพบสถานที่ท่องเที่ยวสุดพิเศษ</h1>
-            <p class="fs-5 col-md-8">ออกเดินทางไปสัมผัสธรรมชาติและบรรยากาศอันน่าประทับใจที่คุณไม่เคยสัมผัสมาก่อน</p>
-            <button class="btn btn-warning btn-lg fw-bold rounded-pill px-4">เริ่มวางแผนเที่ยว</button>
+    <!-- 2. แจ้งสถานะโหมดการแสดงผล (คำสั่ง Bootstrap Display Utility สำหรับเช็คโหมด) -->
+    <div class="container mt-3">
+        <!-- แสดงเฉพาะจอมือถือ (< 768px) -->
+        <div class="alert alert-primary d-block d-md-none text-center m-0" role="alert">
+            📱 <strong>โหมดการแสดงผล:</strong> อุปกรณ์มือถือ (ความกว้างหน้าจอไม่เกิน 600px)
+        </div>
+        <!-- แสดงเฉพาะจอคอมพิวเตอร์ (>= 768px) -->
+        <div class="alert alert-success d-none d-md-block text-center m-0" role="alert">
+            💻 <strong>โหมดการแสดงผล:</strong> หน้าจอคอมพิวเตอร์ (Desktop Mode)
         </div>
     </div>
 
-    <!-- 3. Places Section (Responsive Grid) -->
-    <div class="container my-5">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h3 class="fw-bold m-0"><i class="bi bi-fire text-danger me-2"></i>สถานที่เที่ยวยอดนิยม</h3>
-            <a href="#" class="text-decoration-none">ดูทั้งหมด <i class="bi bi-arrow-right"></i></a>
+    <!-- 3. ส่วนแสดงข้อมูลสถานที่ท่องเที่ยว (Hero & Content) -->
+    <main class="container my-4">
+        
+        <!-- Hero Section -->
+        <div class="hero-banner p-4 p-md-5 text-center text-md-start mb-4">
+            <h1 class="fw-bold display-5">สำรวจสถานที่ท่องเที่ยวยอดนิยม</h1>
+            <p class="fs-5 text-light">รวมจุดเช็คอินธรรมชาติและวัฒนธรรมที่คุณไม่ควรพลาด</p>
         </div>
 
+        <!-- Layout Grid แสดงผลสถานที่ท่องเที่ยว -->
         <!-- 
-            การจัดการ Responsive Layout ด้วย Bootstrap Grid System:
-            - col-12      : สำหรับหน้าจอมือถือ (< 576px) จะกว้างเต็ม 12 ช่อง (1 คอลัมน์)
-            - col-md-6    : หน้าจอแท็บเล็ต (>= 768px) จะแสดง 2 คอลัมน์
-            - col-lg-4    : หน้าจอคอมพิวเตอร์ (>= 992px) จะแสดง 3 คอลัมน์
+            เงื่อนไขตามโจทย์:
+            - col-12: บนมือถือ (ความกว้าง < 600px) แสดงผล 1 คอลัมน์เต็มแนวยาวซ้อนกัน
+            - col-md-6: บนแท็บเล็ต แสดงผล 2 คอลัมน์ 
+            - col-lg-4: บนคอมพิวเตอร์ แสดงผล 3 คอลัมน์ในแถวเดียวกัน
         -->
         <div class="row g-4">
-            <!-- Card 1 -->
+            
+            <!-- สถานที่ที่ 1 -->
             <div class="col-12 col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=600" class="card-img-top rounded-top-3" alt="จุดชมวิว">
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="badge bg-success">ธรรมชาติ</span>
-                            <small class="text-warning"><i class="bi bi-star-fill"></i> 4.9 (1.2k)</small>
-                        </div>
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=600" class="card-img-top place-card-img" alt="เนินนางพญา">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">จุดชมวิว</span>
                         <h5 class="card-title fw-bold">จุดชมวิวเนินนางพญา</h5>
-                        <p class="card-text text-muted flex-grow-1">เส้นทางถนนเลียบชายทะเลที่สวยงามที่สุด พร้อมวิวทิวทัศน์ทะเลสุดลูกหูลูกตา</p>
-                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
-                            <span class="text-muted small"><i class="bi bi-geo-alt text-danger"></i> จันทบุรี</span>
-                            <button class="btn btn-sm btn-outline-primary">รายละเอียด</button>
-                        </div>
+                        <p class="card-text text-muted">เส้นทางถนนโค้งเลียบชายทะเลที่สวยงามที่สุด เหมาะแก่การขับรถชมวิวพระอาทิตย์ตก</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-3">
+                        <button class="btn btn-outline-primary w-100">ดูรายละเอียด</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Card 2 -->
+            <!-- สถานที่ที่ 2 -->
             <div class="col-12 col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600" class="card-img-top rounded-top-3" alt="วัดและวัฒนธรรม">
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="badge bg-primary">วัฒนธรรม</span>
-                            <small class="text-warning"><i class="bi bi-star-fill"></i> 4.8 (850)</small>
-                        </div>
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600" class="card-img-top place-card-img" alt="วัดปากน้ำแขมหนู">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">วัฒนธรรม</span>
                         <h5 class="card-title fw-bold">วัดปากน้ำแขมหนู</h5>
-                        <p class="card-text text-muted flex-grow-1">โบสถ์เซรามิกสีน้ำเงินงดงามอันเป็นเอกลักษณ์ ถ่ายรูปสวยตระการตา</p>
-                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
-                            <span class="text-muted small"><i class="bi bi-geo-alt text-danger"></i> จันทบุรี</span>
-                            <button class="btn btn-sm btn-outline-primary">รายละเอียด</button>
-                        </div>
+                        <p class="card-text text-muted">โบสถ์เซรามิกสีน้ำเงินขาวอันโดดเด่น งดงามด้วยลวดลายวิจิตรบรรจง</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-3">
+                        <button class="btn btn-outline-primary w-100">ดูรายละเอียด</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Card 3 -->
+            <!-- สถานที่ที่ 3 -->
             <div class="col-12 col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm rounded-3">
-                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600" class="card-img-top rounded-top-3" alt="ชายหาด">
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="badge bg-info text-dark">ทะเล</span>
-                            <small class="text-warning"><i class="bi bi-star-fill"></i> 4.7 (2.1k)</small>
-                        </div>
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600" class="card-img-top place-card-img" alt="หาดเจ้าหลาว">
+                    <div class="card-body">
+                        <span class="badge bg-warning text-dark mb-2">ชายหาด</span>
                         <h5 class="card-title fw-bold">หาดเจ้าหลาว</h5>
-                        <p class="card-text text-muted flex-grow-1">ชายหาดบรรยากาศสงบ เหมาะแก่การพักผ่อนและทำกิจกรรมทางน้ำกับครอบครัว</p>
-                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
-                            <span class="text-muted small"><i class="bi bi-geo-alt text-danger"></i> จันทบุรี</span>
-                            <button class="btn btn-sm btn-outline-primary">รายละเอียด</button>
-                        </div>
+                        <p class="card-text text-muted">ชายหาดบรรยากาศสงบร่มรื่น เหมาะสำหรับพักผ่อนและรับประทานอาหารทะเลสด</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-3">
+                        <button class="btn btn-outline-primary w-100">ดูรายละเอียด</button>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <!-- 4. Footer -->
-    <footer class="bg-dark text-white py-4 mt-auto">
-        <div class="container text-center text-md-start">
-            <div class="row align-items-center">
-                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
-                    <p class="m-0 small text-secondary">&copy; 2026 Travel Explorer Application. All rights reserved.</p>
-                </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <a href="#" class="text-secondary me-3"><i class="bi bi-facebook"></i></a>
-                    <a href="#" class="text-secondary me-3"><i class="bi bi-instagram"></i></a>
-                    <a href="#" class="text-secondary"><i class="bi bi-twitter-x"></i></a>
-                </div>
-            </div>
         </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="m-0 small text-secondary">&copy; 2026 TravelInfo System. Designed with Bootstrap 5.</p>
     </footer>
 
-    <!-- Bootstrap 5 JavaScript Bundle CDN (จำเป็นสำหรับการกดเปิด/ปิด เมนู Mobile) -->
+    <!-- Bootstrap 5 JS Bundle CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
