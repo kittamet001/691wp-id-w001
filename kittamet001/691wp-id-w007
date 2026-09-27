@@ -1,0 +1,63 @@
+<!-- ฟอร์มสำหรับกรอกข้อมูลอาคาร -->
+<form id="buildingForm" class="p-4 bg-white rounded shadow-sm">
+  <div class="mb-3">
+    <label for="buildingCode" class="form-label">เลขประจำอาคาร</label>
+    <input type="text" class="form-control" id="buildingCode" required placeholder="เช่น B01">
+  </div>
+  <div class="mb-3">
+    <label for="buildingName" class="form-label">ชื่ออาคาร</label>
+    <input type="text" class="form-control" id="buildingName" required placeholder="เช่น อาคาร 100 ปี สมเด็จพระศรีนครินทร์">
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label for="latitude" class="form-label">ละติจูด (Latitude)</label>
+      <input type="number" step="any" class="form-control" id="latitude" required placeholder="12.665312">
+    </div>
+    <div class="col-md-6 mb-3">
+      <label for="longitude" class="form-label">ลองติจูด (Longitude)</label>
+      <input type="number" step="any" class="form-control" id="longitude" required placeholder="102.103215">
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="imageUrl" class="form-label">ลิงก์รูปภาพอาคาร</label>
+    <input type="url" class="form-control" id="imageUrl" placeholder="https://example.com/image.jpg">
+  </div>
+  <button type="submit" class="btn btn-primary w-100">บันทึกข้อมูล</button>
+</form>
+
+<!-- พื้นที่สำหรับแสดงผลข้อมูลที่บันทึก -->
+<div id="displayResult" class="mt-4"></div>
+
+<!-- คำสั่ง JavaScript -->
+<script>
+document.getElementById('buildingForm').addEventListener('submit', function(event) {
+    // ป้องกันไม่ให้หน้าเว็บรีเฟรชเมื่อกด Submit
+    event.preventDefault();
+
+    // 1. ดึงค่าจากอินพุตในฟอร์ม
+    const code = document.getElementById('buildingCode').value;
+    const name = document.getElementById('buildingName').value;
+    const lat = document.getElementById('latitude').value;
+    const lng = document.getElementById('longitude').value;
+    const img = document.getElementById('imageUrl').value;
+
+    // 2. สร้างโครงสร้าง HTML สำหรับนำไปแสดงผล
+    const resultHTML = `
+        <div class="card border-primary shadow-sm">
+            <div class="card-header bg-primary text-white fw-bold">
+                ผลลัพธ์การบันทึกข้อมูลอาคาร
+            </div>
+            <div class="card-body">
+                ${img ? `<img src="${img}" class="img-fluid rounded mb-3" style="max-height: 200px; object-fit: cover;" alt="${name}">` : ''}
+                <h5 class="card-title fw-bold text-primary">[${code}]${name}</h5>
+                <p class="card-text mb-1"><strong>พิกัดละติจูด:</strong> ${lat}</p>
+                <p class="card-text mb-1"><strong>พิกัดลองติจูด:</strong> ${lng}</p>
+            </div>
+        </div>
+    `;
+
+    // 3. แสดงผลในพื้นที่ #displayResult และล้างค่าในฟอร์ม
+    document.getElementById('displayResult').innerHTML = resultHTML;
+    this.reset();
+});
+</script>
